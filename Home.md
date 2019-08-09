@@ -1,0 +1,1 @@
+# Gobol wiki
