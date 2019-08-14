@@ -23,6 +23,8 @@ by Shawn M. Gordon
     * [STR2DATE](#str2date)
     * [UPSHIFT](#upshift)
   * [File Types](#file-types)
+  * [File IO](#file-io)
+  * [RANDOM DESIGN NOTES] (#random-design-notes)
   * [Some Psuedo Code](#some-psuedo-code)
 
 ---------------------------------------
@@ -715,7 +717,10 @@ The default escape-character is a double quote (").
 	JSON
 	BSON
 
-### RANDOM DESIGN NOTES, SOME OF WHICH ARE ABOVE
+## File IO
+
+## RANDOM DESIGN NOTES
+SOME OF THESE NOTES ARE ABOVE
 
 	RECORD MYTHING
 		// GOBOL NAME, TYPE, SOURCE INDEX
