@@ -717,7 +717,26 @@ The default escape-character is a double quote (").
 	JSON
 	BSON
 
-## File IO
+## FILE IO
+This section is still in a high state of flux. We want to maximize golangs file IO capability in an easy to understand syntax.
+	OPEN INPUT ("filename") AS file_handle  // this is a unique identifier that will be used to access the file
+	OPEN OUTPUT ("filename") AS file_handle
+	OPEN APPEND ("filename") AS file_handle // this will append contents to an existing file or create a new one if none exists
+	OPEN I-O ("filename") AS file_handle // file can be used to read and write
+                                                  [JSON]
+	READ file_handle INTO record_structure AS [CSV]
+                                                  [FIXED]
+
+                                                   [JSON]
+	WRITE file_handle FROM record_structure AS [CSV]
+                                                   [FIXED]
+	RECORD file_handle
+
+A record_structure will be a defined layout in the gobol program with named fields as described earlier, the file_handle contains a pointer to the current record, it can be used in a MOVE statement to generate copies or to transfer in and out of a buffer to a defined format. A READ/WRITE loop can be used within a PERFORM statement as follows:
+
+	PERFORM READ <file handle> INTO <record structure> AS CSV until EOF
+
+In this case, using CSV in the READ tells GOBOL that you are going to parse the data as individual fields into a named record structure, you just need to ensure that your structure has enough named fields to accommodate the inbound fields. 
 
 ## RANDOM DESIGN NOTES
 SOME OF THESE NOTES ARE ABOVE
@@ -736,6 +755,7 @@ SOME OF THESE NOTES ARE ABOVE
 
 What about implementing threading so that you could read multiple input files into memory at the same time and then work on them there?
 
+In the case of CSV files, there might be an interesting function to return the member count in a line, so you know how many items are in the array.
 
 UNSTRING
 Ex.	unstring input-buffer delimited by “,” into record-structure
