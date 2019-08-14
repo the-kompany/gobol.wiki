@@ -24,7 +24,7 @@ by Shawn M. Gordon
     * [UPSHIFT](#upshift)
   * [File Types](#file-types)
   * [File IO](#file-io)
-  * [RANDOM DESIGN NOTES] (#random-design-notes)
+  * [Random Design Notes] (#random-design-notes)
   * [Some Psuedo Code](#some-psuedo-code)
 
 ---------------------------------------
@@ -719,18 +719,20 @@ The default escape-character is a double quote (").
 
 ## FILE IO
 This section is still in a high state of flux. We want to maximize golangs file IO capability in an easy to understand syntax.
-	OPEN INPUT ("filename") AS file_handle  // this is a unique identifier that will be used to access the file
-	OPEN OUTPUT ("filename") AS file_handle
-	OPEN APPEND ("filename") AS file_handle // this will append contents to an existing file or create a new one if none exists
-	OPEN I-O ("filename") AS file_handle // file can be used to read and write
+
+        OPEN INPUT ("filename") AS file_handle  // this is a unique identifier that will be used to access the file
+        OPEN OUTPUT ("filename") AS file_handle
+        OPEN APPEND ("filename") AS file_handle // this will append contents to an existing file or create a new one if none exists
+        OPEN I-O ("filename") AS file_handle // file can be used to read and write
                                                   [JSON]
-	READ file_handle INTO record_structure AS [CSV]
+        READ file_handle INTO record_structure AS [CSV]
                                                   [FIXED]
 
                                                    [JSON]
-	WRITE file_handle FROM record_structure AS [CSV]
+        WRITE file_handle FROM record_structure AS [CSV]
                                                    [FIXED]
-	RECORD file_handle
+
+        CLOSE file_handle
 
 A record_structure will be a defined layout in the gobol program with named fields as described earlier, the file_handle contains a pointer to the current record, it can be used in a MOVE statement to generate copies or to transfer in and out of a buffer to a defined format. A READ/WRITE loop can be used within a PERFORM statement as follows:
 
