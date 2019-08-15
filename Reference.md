@@ -24,7 +24,7 @@ by Shawn M. Gordon
     * [UPSHIFT](#upshift)
   * [File Types](#file-types)
   * [File IO](#file-io)
-  * [Random Design Notes] (#random-design-notes)
+  * [Random Design Notes](#random-design-notes)
   * [Some Psuedo Code](#some-psuedo-code)
 
 ---------------------------------------
