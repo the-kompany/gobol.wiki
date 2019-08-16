@@ -848,25 +848,29 @@ This example reads a tab delimited file, standardizes some input fields and writ
 		iSubDistrict_0
 		szDistrictName_0
 	END-RECORD
+        DEFINE in_rec AS VOTER_ROLLS
+        DEFINE out_rec AS VOTER_ROLLS
 
-	OPEN INPUT VR TAB VOTER_ROLLS	// this opens an input file that is TAB delimited and uses the VOTER_ROLLS record definition for a record structure called VR.
-	OPEN OUTPUT table		// this is the output database table, which isn’t designed yet
-	PERFORM READ VR UNTIL EOF
-		INITIALIZE table.RECORD	// set all fields to default values in the database table
-		move corresponding VR.RECORD  					to table.RECORD		// this will match up the field names between the source and destination and copy all the fields
-		move STR2DATE(VR.dtBirthDate, "MM/DD/YYYY") 	to table.BirthDate	// this takes a string date and format information and casts it to a database date type
-		move STR2DATE(VR.dtRegDate, "MM/DD/YYYY") 		to table.RegDate
-		move STR2DATE(VR.dtOrigRegDate, "MM/DD/YYYY") 	to table.OrigRegDate
-		move STR2DATE(VR.dtLastUpdateDt, "MM/DD/YYYY") 	to table.LastUpdateDt
+        OPEN INPUT ("VoterRolls_gobol.csv") as VR 
+        OPEN OUTPUT ("NewVoterRolls.csv") as NV
+        PERFORM READ VR INTO in_rec AS CSV UNTIL EOF
+	        INITIALIZE table.RECORD	// set all fields to default values in the database table
+	        move corresponding in_rec					to out_rec		// this will match up the field names between the source and destination and copy all the fields
+	        move DATE2STR(in_rec.dtBirthDate, "MM/DD/YYYY", "YYYYMMDD") 	to out_rec.dtBirthDate	// this takes a string date and format info for source and destination
+	        move DATE2str(in_rec.dtRegDate, "MM/DD/YYYY", "YYYYMMDD") 	to out_rec.dtRegDate
+	        move STR2DATE(in_rec.dtOrigRegDate, "MM/DD/YYYY", "YYYYMMDD") 	to out_rec.dtOrigRegDate
+	        move STR2DATE(in_rec.dtLastUpdateDt, "MM/DD/YYYY", "YYYYMMDD") 	to out_rec.dtLastUpdateDt
 
-		UPSHIFT(DOWNSHIFT(table.szNameLast),FIRST)		// downshift entire string and then upshift the first character of the string, the FIRST is optional, default is ALL
-		UPSHIFT(DOWNSHIFT(table.szNameFirst),FIRST)
-		UPSHIFT(DOWNSHIFT(table.szNameMiddle),FIRST)
-		UPSHIFT(DOWNSHIFT(table.szMailAddress1),EACH)	// downshift entire string, then upshift the first letter of EACH word in the string 
-		UPSHIFT(table.sSitusState)
-		DOWNSHIFT(table.szEmailAddress)	// standardize emails as lowercase
-		INSPECT table.szPhone CONVERTING SYMBOLS TO "" 	// we want to remove all non numeric symbols from the phone number
-		WRITE table.RECORD 
-	END-PERFORM
+	        UPSHIFT(DOWNSHIFT(out_rec.szNameLast),FIRST)		// downshift entire string and then upshift the first character of the string, the FIRST is optional, default is ALL
+	        UPSHIFT(DOWNSHIFT(out_rec.szNameFirst),FIRST)
+	        UPSHIFT(DOWNSHIFT(out_rec.szNameMiddle),FIRST)
+	        UPSHIFT(DOWNSHIFT(out_rec.szMailAddress1),EACH)	// downshift entire string, then upshift the first letter of EACH word in the string 
+	        UPSHIFT(out_rec.sSitusState)
+	        DOWNSHIFT(out_rec.szEmailAddress)	// standardize emails as lowercase
+	        INSPECT out_rec.szPhone CONVERTING SYMBOLS TO "" 	// we want to remove all non numeric symbols from the phone number
+	        WRITE NV from output_record as CSV
+        END-PERFORM
+        CLOSE VR
+        CLOSE NV
 
-	stop run
+        stop run
