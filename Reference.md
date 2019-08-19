@@ -854,12 +854,11 @@ This example reads a tab delimited file, standardizes some input fields and writ
         OPEN INPUT ("VoterRolls_gobol.csv") as VR 
         OPEN OUTPUT ("NewVoterRolls.csv") as NV
         PERFORM READ VR INTO in_rec AS CSV UNTIL EOF
-	        INITIALIZE table.RECORD	// set all fields to default values in the database table
 	        move corresponding in_rec					to out_rec		// this will match up the field names between the source and destination and copy all the fields
-	        move DATE2STR(in_rec.dtBirthDate, "MM/DD/YYYY", "YYYYMMDD") 	to out_rec.dtBirthDate	// this takes a string date and format info for source and destination
-	        move DATE2str(in_rec.dtRegDate, "MM/DD/YYYY", "YYYYMMDD") 	to out_rec.dtRegDate
-	        move STR2DATE(in_rec.dtOrigRegDate, "MM/DD/YYYY", "YYYYMMDD") 	to out_rec.dtOrigRegDate
-	        move STR2DATE(in_rec.dtLastUpdateDt, "MM/DD/YYYY", "YYYYMMDD") 	to out_rec.dtLastUpdateDt
+	        move FMTDATE(in_rec.dtBirthDate, "MM/DD/YYYY", "YYYYMMDD") 	to out_rec.dtBirthDate	// this takes a string date and format info for source and destination
+	        move FMTDATE(in_rec.dtRegDate, "MM/DD/YYYY", "YYYYMMDD") 	to out_rec.dtRegDate
+	        move FMTDATE(in_rec.dtOrigRegDate, "MM/DD/YYYY", "YYYYMMDD") 	to out_rec.dtOrigRegDate
+	        move FMTDATE(in_rec.dtLastUpdateDt, "MM/DD/YYYY", "YYYYMMDD") 	to out_rec.dtLastUpdateDt
 
 	        UPSHIFT(DOWNSHIFT(out_rec.szNameLast),FIRST)		// downshift entire string and then upshift the first character of the string, the FIRST is optional, default is ALL
 	        UPSHIFT(DOWNSHIFT(out_rec.szNameFirst),FIRST)
