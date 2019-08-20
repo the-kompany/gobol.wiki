@@ -420,7 +420,7 @@ FMTDATE(date_string,src_fmt,dest_fmt)
 
 	The following examples assume that date_string contains the date "08/25/1963" in MM/DD/YYYY order:
 
-                Expression                   		                          Result 
+                Expression                                                        Result 
                 FMTDATE(date_string,"MM/DD/YYYY","YYYYMMDD")                      date_string = "19630825"
                 MOVE FMTDATE(date_string,"MM/DD/YYYY","YYYY.MM.DD") TO dest_date  dest_date = "1963.08.25"
 
