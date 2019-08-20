@@ -424,6 +424,20 @@ FMTDATE(date_string,src_fmt,dest_fmt)
                 FMTDATE(date_string,"MM/DD/YYYY","YYYYMMDD")                      date_string = "19630825"
                 MOVE FMTDATE(date_string,"MM/DD/YYYY","YYYY.MM.DD") TO dest_date  dest_date = "1963.08.25"
 
+Format | Result | Comment
+-------|--------|---------- 
+YYMMDD | 630825 | 
+YYYYMMDD | 19630825 |
+MM/DD/YY | 08/25/63 |
+*M/*D/YY | 8/25/63 | suppress leading zeroes
+MM/DD/YYYY | 08/25/1963 |
+DD-MON-YY | 25-AUG-63 | 3 char month in upper case
+DD-Mon-YYYY | 25-Aug-1963 | 3 char month in mixed case
+Day, Mon DD | Sun, Aug 25 | 3 char day, 3 char month, mixed case
+Month *D, YYYY | August 25, 1963 | Full month, mixed case, zero suppressed day
+
+
+Accepteable delimiters between dates are a dash "-", slash "/" and period ".". The comma "," can be used in a format string. If casting from a 2 digit year to a 4 digit year, the century will be assumed based on the current year. If the year is greater than the current year, then century will be assumed to be the previous century. 
 
 ### GETENV
 Returns the value of an environment variable when passed the variable name. If there is no variable of the name given, a null string is returned.
