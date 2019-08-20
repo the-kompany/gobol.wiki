@@ -437,7 +437,7 @@ Day, Mon DD | Sun, Aug 25 | 3 char day, 3 char month, mixed case
 Month *D, YYYY | August 25, 1963 | Full month, mixed case, zero suppressed day
 
 
-Accepteable delimiters between dates are a dash "-", slash "/" and period ".". The comma "," can be used in a format string. If casting from a 2 digit year to a 4 digit year, the century will be assumed based on the current year. If the year is greater than the current year, then century will be assumed to be the previous century. 
+Acceptable delimiters between dates are a dash "-", slash "/" and period ".". The comma "," can be used in a format string. If casting from a 2 digit year to a 4 digit year, the century will be assumed based on the current year. If the year is greater than the current year, then the century will be assumed to be the previous century. 
 
 ### GETENV
 Returns the value of an environment variable when passed the variable name. If there is no variable of the name given, a null string is returned.
