@@ -15,6 +15,7 @@ by Shawn M. Gordon
     * [DATE2STR](#date2str)
     * [DOWNSHIFT](#downshift)
     * [EXTRACT](#extract)
+    * [FMTDATE](#fmtdate)
     * [GETENV](#getenv)
     * [ISDATE](#isdate)
     * [ISNUMERIC](#isnumeric)
@@ -407,6 +408,22 @@ Used to extract data from a record or variable by position and length. The EXTRA
 		MOVE STR2NUM(EXTRACT(R, 11, 2)) TO numvar	numvar = 13 
 	
 	(1) Field overflow.  R.F is only 4 characters long, so taking 4 characters starting at character 3 overflows the field.
+
+### FMTDATE
+Makes it possible to restructure a date string between formats in a single statement. It is designed to work with text strings that contain dates, not with database date/time types.
+
+**Usage:**
+
+FMTDATE(date_string,src_fmt,dest_fmt)
+
+**Example:** 	
+
+	The following examples assume that date_string contains the date "08/25/1963" in MM/DD/YYYY order:
+
+	        Expression                   		                          Result
+                FMTDATE(date_string,"MM/DD/YYYY","YYYYMMDD")                      date_string = "19630825"
+	        MOVE FMTDATE(date_string,"MM/DD/YYYY","YYYY.MM.DD") TO dest_date  dest_date = "1963.08.25"
+
 
 ### GETENV
 Returns the value of an environment variable when passed the variable name. If there is no variable of the name given, a null string is returned.
